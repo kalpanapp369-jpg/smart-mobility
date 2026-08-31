@@ -57,6 +57,18 @@ app.use(
   )
 );
 
+// Welcome Root Route
+app.get('/', (req, res) => {
+  res.json({
+    name: 'RouteWise AI Backend API',
+    status: 'online',
+    version: '2.5.0',
+    message: 'Welcome to RouteWise AI Smart Mobility Server',
+    health: '/api/health',
+    frontend: 'https://smart-mobility-beta.vercel.app'
+  });
+});
+
 app.use('/api', globalApiLimiter, apiRoutes);
 
 app.use(notFoundHandler);
