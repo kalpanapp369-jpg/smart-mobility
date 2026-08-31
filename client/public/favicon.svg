@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32" role="img" aria-label="RouteWise AI">
+  <rect width="32" height="32" rx="8" fill="#161B2E"/>
+  <rect x="1" y="1" width="30" height="30" rx="7" fill="none" stroke="rgba(79, 216, 196, 0.3)" stroke-width="1"/>
+  <path fill="#4FD8C4" d="M16 5c-4.4 0-8 3.5-8 7.9 0 5.8 8 14.1 8 14.1s8-8.3 8-14.1C24 8.5 20.4 5 16 5zm0 10.5a2.7 2.7 0 1 1 0-5.4 2.7 2.7 0 0 1 0 5.4z"/>
+</svg>
