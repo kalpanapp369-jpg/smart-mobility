@@ -5,15 +5,15 @@ dotenv.config();
 
 const envSchema = z.object({
   NODE_ENV: z.enum(['development', 'production', 'test']).default('development'),
-  PORT: z.coerce.number().int().positive().default(5000),
-  MONGO_URI: z.string().min(1, 'MONGO_URI is required'),
-  JWT_SECRET: z.string().min(16, 'JWT_SECRET must be at least 16 characters'),
+  PORT: z.coerce.number().int().positive().default(5001),
+  MONGO_URI: z.string().default('mongodb://localhost:27017/routewise'),
+  JWT_SECRET: z.string().default('routewise_production_super_secret_jwt_key_2026'),
   JWT_EXPIRES_IN: z.string().min(1).default('7d'),
-  CLIENT_URL: z.string().url('CLIENT_URL must be a valid URL'),
+  CLIENT_URL: z.string().default('http://localhost:5173'),
   GOOGLE_CLIENT_ID: z.string().optional().default(''),
   GOOGLE_CLIENT_SECRET: z.string().optional().default(''),
   GEMINI_API_KEY: z.string().optional().default(''),
-  GEMINI_MODEL: z.string().optional().default('gemini-3.5-flash-lite'),
+  GEMINI_MODEL: z.string().optional().default('gemini-2.5-flash-lite'),
 });
 
 const parsed = envSchema.safeParse(process.env);
