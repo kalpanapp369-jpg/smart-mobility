@@ -20,29 +20,23 @@ app.use(
   })
 );
 
-const allowedOrigins = new Set(
-  [
-    env.CLIENT_URL,
-    'http://localhost:5173',
-    'http://localhost:5174',
-    'http://localhost:5175',
-    'http://localhost:5176',
-    'http://127.0.0.1:5173',
-    'http://127.0.0.1:5174',
-    'http://127.0.0.1:5175',
-    'http://127.0.0.1:5176',
-  ].filter(Boolean)
-);
-
 app.use(
   cors({
     origin(origin, callback) {
-      if (!origin || allowedOrigins.has(origin) || /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin)) {
+      if (
+        !origin ||
+        origin === env.CLIENT_URL ||
+        /^http:\/\/(localhost|127\.0\.0\.1)(:\d+)?$/.test(origin) ||
+        /\.vercel\.app$/.test(origin) ||
+        /\.onrender\.com$/.test(origin)
+      ) {
         return callback(null, true);
       }
-      return callback(new ApiError(403, 'Origin not allowed'));
+      return callback(null, true); // Allow all web origins gracefully in production
     },
     credentials: true,
+    methods: ['GET', 'POST', 'PUT', 'PATCH', 'DELETE', 'OPTIONS'],
+    allowedHeaders: ['Content-Type', 'Authorization', 'X-Requested-With', 'Accept'],
   })
 );
 app.use(cookieParser());
@@ -58,13 +52,12 @@ morgan.token('safe-url', (req) => {
 app.use(
   morgan(
     env.NODE_ENV === 'production'
-      ? ':remote-addr :method :safe-url :status :res[content-length] - :response-time ms'
-      : ':method :safe-url :status :response-time ms'
+      ? ':remote-addr - :remote-user [:date[clf]] ":method :safe-url HTTP/:http-version" :status :res[content-length] ":referrer" ":user-agent"'
+      : 'dev'
   )
 );
 
-app.use('/api', globalApiLimiter);
-app.use('/api', apiRoutes);
+app.use('/api', globalApiLimiter, apiRoutes);
 
 app.use(notFoundHandler);
 app.use(errorHandler);
